@@ -1,0 +1,34 @@
+1. Jelaskan latar belakang adanya bagging dan cara kerja bagging !
+
+Jawaban:
+Latar belakang adanya bagging (Bootstrap Aggregating) adalah untuk mengurangi varians (overfitting) pada model yang memiliki varians tinggi, seperti pohon keputusan. Model tunggal seringkali terlalu sensitif terhadap data latih, sehingga ketika diuji pada data baru performanya menurun. Bagging mengatasi hal ini dengan menggabungkan banyak model yang dilatih pada subset data yang berbeda (bootstrap sampling). Cara kerja bagging: pertama, dilakukan bootstrap sampling yaitu mengambil sampel acak dengan pengembalian dari dataset asli sebanyak n kali, menghasilkan k subset data. Kedua, setiap subset digunakan untuk melatih model (biasanya pohon keputusan) secara independen. Ketiga, untuk prediksi, pada klasifikasi digunakan voting mayoritas, sedangkan pada regresi digunakan rata-rata dari seluruh model. Implementasi bagging di scikit-learn dapat menggunakan BaggingClassifier atau RandomForestClassifier.
+Referensi:
+- Breiman, L. (1996). Bagging predictors. Machine Learning, 24(2), 123–140. https://doi.org/10.1007/BF00058655
+- Dokumentasi Scikit-Learn: https://scikit-learn.org/stable/modules/ensemble.html#bagging
+
+
+2. Jelaskan perbedaan cara kerja algoritma Random Forest dengan algoritma boosting yang Anda pilih !
+
+Jawaban:
+
+Saya memilih XGBoost sebagai perbandingan. Perbedaan utama antara Random Forest dan XGBoost adalah sebagai berikut. Dari segi pelatihan, Random Forest melatih setiap pohon secara independen dan paralel, sehingga tidak ada ketergantungan antar pohon. Sebaliknya, XGBoost melatih pohon secara berurutan (sequential), di mana setiap pohon baru berusaha memperbaiki kesalahan dari pohon sebelumnya. Dalam pembobotan data, Random Forest memberikan bobot yang sama untuk semua data, sedangkan XGBoost memberikan bobot lebih tinggi pada data yang sebelumnya salah diprediksi. Terkait reduksi error, Random Forest lebih efektif mengurangi varians (variance), sementara XGBoost lebih fokus mengurangi bias (bias). Random Forest cenderung lebih tahan overfitting karena independensi pohon, sedangkan XGBoost lebih rentan overfitting jika jumlah iterasi terlalu besar, namun dapat dikontrol dengan regularisasi. Kecepatan training Random Forest lebih cepat karena dapat diparalelkan, sedangkan XGBoost lebih lambat karena sequential tetapi sering menghasilkan akurasi lebih tinggi.
+Referensi:
+- Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785–794. https://doi.org/10.1145/2939672.2939785
+- Dokumentasi Scikit-Learn Random Forest: https://scikit-learn.org/stable/modules/ensemble.html#random-forests
+- Dokumentasi XGBoost: https://xgboost.readthedocs.io/en/stable/
+
+
+3. Jelaskan apa yang dimaksud dengan Cross Validation !
+
+Jawaban:
+Cross Validation atau CV adalah teknik evaluasi model yang membagi dataset menjadi k bagian yang disebut fold secara acak. Proses kerjanya adalah setiap fold secara bergantian berperan sebagai data uji, sementara k-1 fold lainnya digunakan sebagai data latih. Proses ini diulang sebanyak k kali, sehingga setiap fold memiliki kesempatan menjadi data uji. Setelah seluruh iterasi selesai, performa model dihitung dengan merata-rata hasil dari setiap iterasi.
+
+Tujuan utama Cross Validation adalah untuk mendapatkan estimasi performa model yang lebih stabil dan tidak bergantung pada satu pembagian data train-test tertentu. Selain itu, Cross Validation juga memungkinkan pemanfaatan seluruh data untuk evaluasi, sehingga sangat berguna untuk dataset yang berukuran kecil. Teknik ini juga membantu mendeteksi overfitting, karena jika performa antar fold sangat bervariasi, itu menandakan model tidak stabil.
+
+Jenis Cross Validation yang umum digunakan antara lain k-Fold Cross Validation yang biasanya menggunakan k sama dengan 5 atau 10, Stratified k-Fold yang menjaga proporsi kelas pada setiap fold yang sangat penting untuk klasifikasi dengan data tidak seimbang, serta Leave-One-Out Cross Validation di mana k sama dengan jumlah sampel yang sangat mahal secara komputasi.
+
+Di scikit-learn, implementasi Cross Validation dapat dilakukan menggunakan fungsi cross_val_score atau cross_validate.
+
+Referensi:
+- Dokumentasi Scikit-Learn Cross-Validation: https://scikit-learn.org/stable/modules/cross_validation.html
+- Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of the 14th International Joint Conference on Artificial Intelligence, 1137–1143. (Tersedia di: https://www.ijcai.org/Proceedings/95-2/Papers/016.pdf)

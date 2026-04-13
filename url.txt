@@ -1,0 +1,3 @@
+URL Dataset: <https://www.kaggle.com/datasets/wenruliu/adult-income-dataset/data>
+URL Model : <https://drive.google.com/drive/folders/17QVwZtYC_X_2y85wcmHbGQeb2U6BZEJp?usp=drive_link>
+URL Hugging Face : <https://huggingface.co/spaces/Darkaes/Klasifikasi_Prediksi_Pendapatan_Tinggi_untuk_Profiling_Finansial>
